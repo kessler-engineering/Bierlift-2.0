@@ -4,7 +4,9 @@
 
 Projektseite mit Bauanleitung, Stückliste, Konfigurator und Shop: **[www.bierlift.de](https://www.bierlift.de)**
 
-> *English summary:* BierLiftOS is the ESP32 firmware for the DIY in-ground beer cooler "Bierlift 2.0". It drives the lift motor and provides a multilingual (DE/EN/RU) progressive web app, 433 MHz remote control, push button, WS2812B lighting, MP3 playback, water pump control, DS18B20 temperature sensors, weather-aware "Night Cooling", Blynk IoT, Telegram bot, MQTT and a simple HTTP API. Build with PlatformIO (`pio run`), see below.
+Druck- und Frästeile (STL/DXF) liegen im Ordner [`CAD`](CAD), die Bauanleitung als PDF im Ordner [`Anleitung`](Anleitung).
+
+> *English summary:* BierLiftOS is the ESP32 firmware for the DIY in-ground beer cooler "Bierlift 2.0". It drives the lift motor and provides a multilingual (DE/EN/RU) progressive web app, 433 MHz remote control, push button, WS2812B lighting, MP3 playback, water pump control, DS18B20 temperature sensors, weather-aware "Night Cooling", Blynk IoT, Telegram bot, MQTT and a simple HTTP API. Build with PlatformIO (`pio run`), see below. Printable parts (STL), milled parts (DXF) and an assembly guide (PDF, German) are in `CAD/` and `Anleitung/`.
 
 **Aktuelle Version:** 2026.11.15c
 
@@ -14,6 +16,7 @@ Projektseite mit Bauanleitung, Stückliste, Konfigurator und Shop: **[www.bierli
 
 - [Funktionen im Überblick](#funktionen-im-überblick)
 - [Hardware](#hardware)
+- [CAD-Daten und Bauanleitung](#cad-daten-und-bauanleitung)
 - [Bedienung](#bedienung)
 - [Menüs und Einstellungen](#menüs-und-einstellungen)
 - [Night Cooling](#night-cooling)
@@ -72,6 +75,16 @@ BierLiftOS ist für die **Bierlift-2.0-Steuerung** gemacht: ESP32-DevKit mit **3
 ### Speicher
 
 4-MB-Flash mit Partitionstabelle `min_spiffs`: zwei App-Bereiche zu je 1,9 MB (für Updates über den Browser) und 192 KB SPIFFS für die Einstellungen.
+
+---
+
+## CAD-Daten und Bauanleitung
+
+- **[`CAD/STL`](CAD/STL)**: alle Druckteile (PP, WAT, EL, ASA) und die Frästeile (FR) als 3D-Modell.
+- **[`CAD/DXF`](CAD/DXF)**: Konturen der Frästeile FR_1 bis FR_11 für die CNC-Fräse.
+- **[`Anleitung/Bierlift-2.0_Zusammenbau_DE.pdf`](Anleitung/Bierlift-2.0_Zusammenbau_DE.pdf)**: Zusammenbau in 40 Schritten sowie Elektrik und Steuerung als PDF zum Ausdrucken. Die Anleitung wird aus den Seiten [Zusammenbau](https://www.bierlift.de/bierlift-2-0/3-zusammenbau/) und [Elektrik und Steuerung](https://www.bierlift.de/bierlift-2-0/4-elektrik-und-steuerung/) auf bierlift.de erstellt. Der Stand steht im PDF.
+
+Die CAD-Dateien sind dieselben wie auf [Thingiverse (thing:4702355)](https://www.thingiverse.com/thing:4702355). Was welches Teil ist, steht in [`CAD/README.md`](CAD/README.md). Stückliste und Einkaufsliste: [bierlift.de → BOM](https://www.bierlift.de/bierlift-2-0/2-bom/) und [Konfigurator](https://www.bierlift.de/bierlift-2-0/bierlift-2-0-configurator/).
 
 ---
 
@@ -248,6 +261,9 @@ Der Quellcode in `BierLift2/` lässt sich weiterhin auch mit der Arduino-IDE öf
 ## Projektstruktur
 
 ```
+LICENSE                 Lizenz (CC BY-NC 4.0)
+CAD/                    Druck- und Frästeile (STL, DXF), siehe CAD/README.md
+Anleitung/              Bauanleitung als PDF
 platformio.ini          PlatformIO-Projekt (src_dir = BierLift2)
 lib/                    eingefrorene Bibliotheken
 tools/web_gzip.py       erzeugt beim Bauen BierLift2/web_gz.h (gzip von Skript und Stil)
@@ -359,7 +375,7 @@ Gegenüber der bisher veröffentlichten Version (Januar 2024) wurde die Firmware
 
 ## Lizenz und Danksagung
 
-Das Projekt Bierlift steht laut [bierlift.de](https://www.bierlift.de) unter **Creative Commons Namensnennung – Nicht kommerziell 4.0 International (CC BY-NC 4.0)**. Die Bibliotheken in `lib/` behalten ihre eigenen Lizenzen (LGPL bzw. MIT, siehe die jeweiligen Ordner).
+Firmware, CAD-Daten und Bauanleitung stehen unter **Creative Commons Namensnennung – Nicht kommerziell 4.0 International (CC BY-NC 4.0)**, siehe [`LICENSE`](LICENSE). Nachbauen, Ändern und Weitergeben ist erlaubt, mit Namensnennung und nicht kommerziell. Die Bibliotheken in `lib/` behalten ihre eigenen Lizenzen (LGPL bzw. MIT, siehe die jeweiligen Ordner).
 
 Die Weboberfläche basiert auf dem Framework **CRMui3**. Weitere verwendete Bibliotheken: ArduinoJson, FastLED, DFRobotDFPlayerMini, rc-switch, OneWire, DallasTemperature, FastBot, AsyncTCP, ESPAsyncWebServer, AsyncMqttClient und Blynk. Wetterdaten: [Open-Meteo](https://open-meteo.com) (CC BY 4.0).
 
